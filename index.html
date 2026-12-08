@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ko" data-font="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시니어 건강·돌봄 계산기 · 전국 요양원·요양병원 리스트 & 장기요양 비용 계산</title>
+  <meta name="description" content="로그인 없이 1분 만에 확인하는 전국 17개 시·도 요양원·요양병원 리스트, 요양원 월 납부액(비급여 포함), 장기요양등급 모의 판정, 복지용구 한도·갱신일, 3분 두뇌 깨우기." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "전국 요양원 리스트와 공식 평가등급(A~E)은 어디서 확인하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "국민건강보험공단 노인장기요양보험 공식 기관찾기에서 전국 17개 시·도별 요양원 평가등급(A~E), 정원, 현원, 비급여 단가를 확인할 수 있으며, 본 페이지의 지역별 바로가기에서 네이버 지도·카카오맵 리뷰와 함께 한눈에 조회할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "요양병원 공식 등급(1~5등급)은 어떻게 확인하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "건강보험심사평가원(심평원) 병원평가정보에서 전국 요양병원의 적정성 평가 1~5등급과 의사·간호사 인력 수준을 공식 조회할 수 있습니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Senior-Friendly Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand-btn" id="goHomeBtn">
+        <span class="brand-logo" id="siteBrandName">시니어 돌봄 계산기</span>
+        <span class="brand-tag">무로그인 · 100% 무료</span>
+      </button>
+      <div class="font-bar" role="group" aria-label="글자 크기 조절">
+        <span class="font-bar-label">글자 크기</span>
+        <button type="button" class="font-btn active" data-font="md">보통</button>
+        <button type="button" class="font-btn" data-font="lg">크게</button>
+        <button type="button" class="font-btn" data-font="xl">아주 크게</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick Tool Switcher Tabs (Calculator.net fast navigation) -->
+  <nav class="tool-nav" aria-label="핵심 도구 바로가기">
+    <div class="container tool-nav-inner" id="toolNav">
+      <button type="button" class="tnav-btn active" data-tool="home">전체 메뉴</button>
+      <button type="button" class="tnav-btn" data-tool="directory">전국 요양원 리스트</button>
+      <button type="button" class="tnav-btn" data-tool="nursing">요양원 월 납부액</button>
+      <button type="button" class="tnav-btn" data-tool="grade">장기요양등급 모의</button>
+      <button type="button" class="tnav-btn" data-tool="limit">한도액·갱신일</button>
+      <button type="button" class="tnav-btn" data-tool="compare">요양원 vs 요양병원</button>
+      <button type="button" class="tnav-btn" data-tool="brain">3분 두뇌 깨우기</button>
+      <button type="button" class="tnav-btn" data-tool="dementia">건망증·치매 체크</button>
+    </div>
+  </nav>
+
+  <main class="container main-wrap">
+    <!-- ==================== VIEW: HOME DIRECTORY ==================== -->
+    <section class="tool-view active" id="view-home">
+      <div class="hero-banner hero-with-video">
+        <div class="hero-media" aria-hidden="true">
+          <video
+            class="hero-bg-video"
+            id="heroBgVideo"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+            poster="./assets/hero-silver-paradise.jpg"
+          >
+            <source src="./assets/hero-silver-paradise.mp4" type="video/mp4" />
+          </video>
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div class="hero-content">
+          <div class="hero-kicker">5070 시니어 & 보호자 필수 무료 포털</div>
+          <h1>전국 요양원 · 요양병원 리스트부터<br />실제 월 납부액 계산까지 한 곳에서</h1>
+          <p class="hero-desc">
+            먼저 우리 동네 요양원·요양병원과 공단 공식 평가등급을 찾아보고, 바로 이어서 식대·비급여 포함 실제 월 비용까지 1분 만에 계산해 보세요. 로그인 없이 100% 무료입니다.
+          </p>
+          <div class="hero-quick-btns">
+            <button type="button" class="btn-primary lg" data-jump="directory">전국 요양원·요양병원 리스트 찾기 →</button>
+            <button type="button" class="btn-ghost lg" data-jump="nursing">요양원 실제 월 납부액 계산하기 →</button>
+            <button type="button" class="btn-warm lg" data-jump="brain">오늘의 3분 두뇌 깨우기 →</button>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="hero-video-toggle"
+          id="heroVideoToggle"
+          aria-pressed="false"
+          aria-label="배경 영상 일시정지"
+        >
+          ⏸ 배경 멈춤
+        </button>
+      </div>
+
+      <div class="zone-header">
+        <span class="zone-pill care">Step 1 · 찾기 → Step 2 · 비용·등급 계산</span>
+        <h2>전국 요양원·요양병원 찾기 & 장기요양 필수 계산기</h2>
+      </div>
+      <div class="cards-grid">
+        <button type="button" class="menu-card featured" data-jump="directory">
+          <span class="card-badge care">Step 1 · 메인 🗺️</span>
+          <h3>전국 요양원 · 요양병원 지역별 리스트 찾기</h3>
+          <p>서울·경기·부산 등 전국 17개 시·도와 동네별 요양원·요양병원 지도, 공단 A등급·심평원 1등급을 한눈에 조회합니다.</p>
+          <span class="card-cta">지역별 리스트 보기 →</span>
+        </button>
+        <button type="button" class="menu-card featured" data-jump="nursing">
+          <span class="card-badge care">Step 2 · 비용 계산 ⭐</span>
+          <h3>식대·비급여 포함 실제 요양원 월 납부액 계산기</h3>
+          <p>시설을 골랐다면 급여 본인부담금(20%/12%/8%/0%)에 식대·간식비·상급침실 비급여까지 합산해 실제 월 비용을 계산합니다.</p>
+          <span class="card-cta">바로 계산하기 →</span>
+        </button>
+        <button type="button" class="menu-card" data-jump="grade">
+          <span class="card-badge care">등급 모의 판정</span>
+          <h3>장기요양등급 모의 점수 & 예상 등급 판정기</h3>
+          <p>신체·인지·행동·간호 핵심 항목을 체크해 예상 등급대(1~5등급·인지지원)와 준비 서류를 미리 확인합니다.</p>
+          <span class="card-cta">모의 판정 시작 →</span>
+        </button>
+        <button type="button" class="menu-card" data-jump="limit">
+          <span class="card-badge care">한도 · 날짜 계산</span>
+          <h3>방문요양·주야간보호 한도액 & 복지용구 갱신일</h3>
+          <p>복합 이용 시 월 한도 초과 여부와 복지용구 연 160만 원 리셋일·등급 갱신 신청 기간을 자동 계산합니다.</p>
+          <span class="card-cta">한도·날짜 확인 →</span>
+        </button>
+        <button type="button" class="menu-card" data-jump="compare">
+          <span class="card-badge care">비용 · 환급 비교</span>
+          <h3>요양원 vs 요양병원 비용·환급금 비교 가이드</h3>
+          <p>장기요양보험과 건강보험 본인부담상한제(사후환급금)의 차이, 간병비 포함 실제 월 지출을 비교합니다.</p>
+          <span class="card-cta">한눈에 비교하기 →</span>
+        </button>
+      </div>
+
+      <div class="zone-header" style="margin-top: 36px;">
+        <span class="zone-pill brain">Zone A · 시니어 두뇌 · 건강 (매일 재방문)</span>
+        <h2>매일 3분, 부모님과 함께하는 두뇌·인지 체크</h2>
+      </div>
+      <div class="cards-grid two-col">
+        <button type="button" class="menu-card brain-card" data-jump="brain">
+          <span class="card-badge brain" id="homeStreakBadge">매일 새 문제</span>
+          <h3>오늘의 3분 두뇌 깨우기 (기억력 · 암산 · 속담)</h3>
+          <p>자정마다 새로 열리는 무료 두뇌 훈련 3라운드! 오늘의 두뇌 나이와 연속 출석 도장을 모아보세요.</p>
+          <span class="card-cta">오늘 문제 풀기 →</span>
+        </button>
+        <button type="button" class="menu-card brain-card" data-jump="dementia">
+          <span class="card-badge brain">부모님 설득 멘트 포함</span>
+          <h3>건망증 vs 초기치매 vs 우울증 1분 자가체크</h3>
+          <p>10문항 O/X 점검으로 상태를 가볍게 확인하고, 거부감 없이 보건소 무료 검사(CIST)를 권유하는 대화법을 드립니다.</p>
+          <span class="card-cta">1분 자가체크 →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TOOL 1: 요양원 월 납부액 계산기 ==================== -->
+    <section class="tool-view" id="view-nursing">
+      <div class="tool-header">
+        <span class="zone-pill care" data-policy-badge>2026년 고시 기준 · 돌봄 비용 계산기</span>
+        <h1>식대·비급여 포함 실제 요양원 월 납부액 계산기</h1>
+        <p>장기요양 급여 본인부담금과 식대·간식비·상급침실료(비급여)를 합산해 매달 실제 지출액을 계산합니다.</p>
+      </div>
+      <div class="selected-facility-banner hidden" id="nursingTargetBanner"></div>
+
+      <div class="calc-layout">
+        <div class="panel">
+          <div class="field">
+            <label for="nGrade">1. 어르신 장기요양등급</label>
+            <select id="nGrade">
+              <option value="2792100">1등급 (2026년 월 급여 약 279만 원 · 1일 93,070원)</option>
+              <option value="2590200">2등급 (2026년 월 급여 약 259만 원 · 1일 86,340원)</option>
+              <option value="2446200" selected>3등급 (2026년 월 급여 약 245만 원 · 1일 81,540원)</option>
+              <option value="2446200">4등급 (2026년 월 급여 약 245만 원 · 3~5등급 동일)</option>
+              <option value="2446200">5등급 (2026년 월 급여 약 245만 원 · 3~5등급 동일)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="nRate">2. 본인부담률 (감경 여부)</label>
+            <select id="nRate">
+              <option value="0.20" selected>일반 대상자 (20%)</option>
+              <option value="0.12">감경 40% 대상자 (본인부담 12%)</option>
+              <option value="0.08">감경 60% 대상자 (본인부담 8%)</option>
+              <option value="0.00">기초생활수급자 (본인부담 0%)</option>
+            </select>
+            <div class="helper-box">
+              감경률을 모르신다면? 월 건강보험료(직장/지역)가 하위 25% 이하면 8%, 하위 25~50% 이하면 12% 감경 대상이 될 수 있습니다. (정확한 구간은 공단 1577-1000 확인)
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="nMeal">3. 월 식대 · 간식비 (비급여, 원)</label>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" data-target="nMeal" data-val="300000">30만 원</button>
+              <button type="button" class="preset-btn" data-target="nMeal" data-val="360000">평균 36만 원</button>
+              <button type="button" class="preset-btn" data-target="nMeal" data-val="450000">45만 원</button>
+            </div>
+            <input type="number" id="nMeal" value="360000" step="10000" min="0" />
+          </div>
+
+          <div class="field">
+            <label for="nRoom">4. 상급침실료(1·2인실) · 기타 비급여 (원)</label>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" data-target="nRoom" data-val="0">다인실 (0원)</button>
+              <button type="button" class="preset-btn" data-target="nRoom" data-val="150000">2인실 (15만)</button>
+              <button type="button" class="preset-btn" data-target="nRoom" data-val="350000">1인실 (35만)</button>
+            </div>
+            <input type="number" id="nRoom" value="150000" step="10000" min="0" />
+          </div>
+        </div>
+
+        <div class="result-panel">
+          <div class="res-kicker">실제 월 예상 납부 총액 (30일 기준)</div>
+          <div class="res-big" id="nTotal">964,000원</div>
+          <ul class="res-list">
+            <li><span>급여 본인부담금</span><strong id="nResBase">454,000원</strong></li>
+            <li><span>식대 · 간식비 (전액 비급여)</span><strong id="nResMeal">360,000원</strong></li>
+            <li><span>상급침실 · 기타 비급여</span><strong id="nResRoom">150,000원</strong></li>
+          </ul>
+          <button type="button" class="btn-primary full" id="nCopyBtn">가족 단톡방용 결과 요약 복사</button>
+          <button type="button" class="btn-ghost full" style="margin-top:8px;" data-jump="directory">우리 동네 요양원 리스트 바로 찾기 →</button>
+          <p class="status-msg" id="nCopyMsg"></p>
+          <div class="checklist-mini">
+            <strong>계약 전 꼭 물어볼 3가지</strong>
+            <div>• 기저귀·물티슈가 비급여에 별도 청구되나요?</div>
+            <div>• 외박·입원 시 식대와 침실료는 공제되나요?</div>
+            <div>• 이·미용비와 병원 동행비는 월 얼마인가요?</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="seo-guide">
+        <h2>요양원 월 비용 계산 공식과 자주 묻는 질문</h2>
+        <div class="faq-card">
+          <h3>Q1. 요양원 비용은 왜 시설마다 차이가 큰가요?</h3>
+          <p>장기요양보험 급여 본인부담금은 전국 어느 요양원이나 등급별 기준이 거의 같지만, 식재료비·간식비·상급침실료(1~2인실) 같은 <strong>비급여 항목</strong>은 시설별로 자율 책정되기 때문입니다. 특히 서울·수도권 신축 1~2인실은 비급여만 월 50만~90만 원 이상 나올 수 있어 반드시 합산 계산이 필요합니다.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Q2. 기초생활수급자는 요양원 비용이 완전히 0원인가요?</h3>
+          <p>국민기초생활수급자(생계·의료급여)는 급여 본인부담금이 0원이며, 식재료비도 지자체 지원을 받는 경우가 많습니다. 다만 상급침실료(1~2인실) 등 본인 선택 비급여는 별도 발생할 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOOL 2: 오늘의 3분 두뇌 깨우기 ==================== -->
+    <section class="tool-view" id="view-brain">
+      <div class="tool-header">
+        <span class="zone-pill brain">매일 재방문 · 두뇌 훈련</span>
+        <h1>오늘의 3분 두뇌 깨우기</h1>
+        <p>매일 새로운 암산·속담·기억력 6문제로 두뇌를 깨워보세요. 출석 도장은 이 기기에 자동 기록됩니다.</p>
+      </div>
+
+      <div class="brain-bar">
+        <span class="streak-pill" id="brainStreakText">연속 출석: 0일째</span>
+        <span class="date-pill" id="brainTodayDate"></span>
+      </div>
+
+      <div class="panel brain-stage" id="brainStage">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- ==================== TOOL 3: 건망증 vs 초기치매 vs 우울증 1분 자가체크 ==================== -->
+    <section class="tool-view" id="view-dementia">
+      <div class="tool-header">
+        <span class="zone-pill brain">1분 자가체크</span>
+        <h1>건망증 vs 초기치매 vs 우울증 1분 자가체크</h1>
+        <p>최근 6개월 동안의 변화에 해당하는 항목을 모두 눌러 주세요. 결과와 함께 부모님께 거부감 없이 검사를 권유하는 대화 멘트도 드립니다.</p>
+      </div>
+
+      <div class="panel">
+        <div class="check-list" id="dementiaList"></div>
+        <div class="form-footer">
+          <button type="button" class="btn-primary lg" id="dementiaCalcBtn">1분 체크 결과 보기</button>
+          <button type="button" class="btn-ghost" id="dementiaResetBtn">다시 선택</button>
+        </div>
+      </div>
+
+      <div class="result-panel full-width" id="dementiaResult" hidden></div>
+    </section>
+
+    <!-- ==================== TOOL 4: 장기요양등급 모의 판정기 ==================== -->
+    <section class="tool-view" id="view-grade">
+      <div class="tool-header">
+        <span class="zone-pill care">등급 모의 점수</span>
+        <h1>장기요양등급 모의 점수 & 예상 등급 판정기</h1>
+        <p>국민건강보험공단 인정조사 5개 핵심 영역을 간편 체크해 예상 등급대와 신청 절차를 미리 확인해 보세요.</p>
+      </div>
+
+      <div class="panel">
+        <div id="gradeQuestions"></div>
+        <div class="form-footer">
+          <button type="button" class="btn-primary lg" id="gradeCalcBtn">예상 등급 확인하기</button>
+        </div>
+      </div>
+
+      <div class="result-panel full-width" id="gradeResult" hidden></div>
+    </section>
+
+    <!-- ==================== TOOL 5: 방문요양·주야간보호 한도액 & 갱신일 ==================== -->
+    <section class="tool-view" id="view-limit">
+      <div class="tool-header">
+        <span class="zone-pill care" data-policy-badge>2026년 고시 기준 · 한도 · 날짜 계산</span>
+        <h1>방문요양·주야간보호 한도액 & 복지용구 갱신일 계산기</h1>
+        <p>재가급여 월 한도액 분배와 헷갈리기 쉬운 복지용구 연 160만 원 리셋일·등급 갱신 신청 기간을 한 번에 계산합니다.</p>
+      </div>
+
+      <div class="calc-layout">
+        <div class="panel">
+          <h2 class="sub-h2">① 재가급여 월 한도 분배 계산</h2>
+          <div class="field">
+            <label for="lGrade">장기요양등급</label>
+            <select id="lGrade">
+              <option value="2512900">1등급 (2026년 월 한도 2,512,900원)</option>
+              <option value="2331200">2등급 (2026년 월 한도 2,331,200원)</option>
+              <option value="1528200" selected>3등급 (2026년 월 한도 1,528,200원)</option>
+              <option value="1409700">4등급 (2026년 월 한도 1,409,700원)</option>
+              <option value="1208900">5등급 (2026년 월 한도 1,208,900원)</option>
+              <option value="676320">인지지원등급 (2026년 월 한도 676,320원)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lDaycareDays" id="lDaycareLabel">주야간보호 월 이용 일수 (2026년 1일 약 66,000원 기준)</label>
+            <input type="number" id="lDaycareDays" value="15" min="0" max="31" />
+          </div>
+          <div class="field">
+            <label for="lVisitTimes" id="lVisitLabel">방문요양 월 이용 횟수 (2026년 1회 3시간 약 58,000원 기준)</label>
+            <input type="number" id="lVisitTimes" value="8" min="0" max="60" />
+          </div>
+          <div class="field">
+            <label for="lRate">재가 본인부담률</label>
+            <select id="lRate">
+              <option value="0.15" selected>일반 (15%)</option>
+              <option value="0.09">감경 40% (9%)</option>
+              <option value="0.06">감경 60% (6%)</option>
+              <option value="0.00">기초수급자 (0%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="result-panel">
+          <div class="res-kicker">월 한도액 사용 현황</div>
+          <div class="res-big" id="lCopay">204,300원</div>
+          <ul class="res-list">
+            <li><span>등급 월 한도액</span><strong id="lMaxLimit">1,455,800원</strong></li>
+            <li><span>예상 총 급여액</span><strong id="lUsed">1,362,000원</strong></li>
+            <li><span>한도 초과 전액부담금</span><strong id="lOver">0원</strong></li>
+          </ul>
+          <p class="helper-box" style="margin-top:12px;">
+            <strong>가족요양 참고:</strong> 일반 가족요양은 월 20일·1일 60분 기준이며, 치매·폭력성 등 특례 조건 충족 시 90분 인정됩니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="calc-layout" style="margin-top:20px;">
+        <div class="panel">
+          <h2 class="sub-h2">② 복지용구 한도 리셋일 & 등급 갱신일 계산</h2>
+          <div class="field">
+            <label for="lStartDate">장기요양인정서 유효기간 시작일</label>
+            <input type="date" id="lStartDate" />
+          </div>
+          <div class="field">
+            <label for="lValidYears">인정서 유효기간 (년)</label>
+            <select id="lValidYears">
+              <option value="2" selected>2년 (최초 판정 등)</option>
+              <option value="3">3년</option>
+              <option value="4">4년 (갱신 동일 등급)</option>
+              <option value="5">5년</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-panel">
+          <div class="res-kicker">꼭 챙겨야 할 핵심 날짜</div>
+          <ul class="res-list">
+            <li><span>복지용구 연 160만 원 다음 리셋일</span><strong id="lWelfareReset">-</strong></li>
+            <li><span>인정서 만료일</span><strong id="lExpireDate">-</strong></li>
+            <li><span>등급 갱신 신청 가능 기간</span><strong id="lRenewWindow">-</strong></li>
+          </ul>
+          <p class="helper-box" style="margin-top:10px;">
+            복지용구 연 한도액(160만 원)은 1월 1일이 아니라 <strong>인정서 유효기간 시작일 기준</strong>으로 1년마다 초기화됩니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOOL 6: 요양원 vs 요양병원 비교 ==================== -->
+    <section class="tool-view" id="view-compare">
+      <div class="tool-header">
+        <span class="zone-pill care">비용 · 환급 비교</span>
+        <h1>요양원 vs 요양병원 비용·환급금 비교 가이드</h1>
+        <p>어르신 상태에 따라 장기요양보험(요양원)과 건강보험 본인부담상한제(요양병원) 중 어디가 유리한지 한눈에 비교합니다.</p>
+      </div>
+
+      <div class="panel">
+        <div class="compare-controls">
+          <div class="field">
+            <label for="cMedical">1. 지속적인 의료 처치(주사·투석·산소치료 등)가 필요한가요?</label>
+            <select id="cMedical">
+              <option value="no" selected>아니오, 일상생활 돌봄·치매 케어 중심입니다</option>
+              <option value="yes">예, 의사의 상시 진료와 의료 처치가 필요합니다</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cCaregiver">2. 요양병원 선택 시 공동간병비 예상(월)</label>
+            <select id="cCaregiver">
+              <option value="900000">공동간병 (약 월 90만 원)</option>
+              <option value="1500000" selected>소수 공동간병 (약 월 150만 원)</option>
+              <option value="3600000">1:1 개인간병 (약 월 360만 원)</option>
+            </select>
+          </div>
+        </div>
+        <div class="compare-recommend" id="cRecommend"></div>
+      </div>
+
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>요양원 (노인요양시설)</th>
+              <th>요양병원 (의료기관)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>적용 보험</strong></td>
+              <td>노인장기요양보험 (등급 필수)</td>
+              <td>국민건강보험 (등급 없어도 입원 가능)</td>
+            </tr>
+            <tr>
+              <td><strong>주요 대상</strong></td>
+              <td>치매·거동 불편 등 일상 돌봄 중심</td>
+              <td>수술 회복·만성질환·의료 처치 필요</td>
+            </tr>
+            <tr>
+              <td><strong>간병비 부담</strong></td>
+              <td>요양보호사 인건비가 급여에 포함 (별도 간병비 없음)</td>
+              <td><strong id="cHospitalCare">약 150만 원/월</strong> 전액 비급여 부담</td>
+            </tr>
+            <tr>
+              <td><strong>본인부담상한제 환급</strong></td>
+              <td>해당 없음 (단, 감경 12%·8% 적용 가능)</td>
+              <td><strong>급여 진료비만 사후 환급 대상</strong> (간병비·비급여 제외)</td>
+            </tr>
+            <tr>
+              <td><strong>예상 월 총 지출</strong></td>
+              <td><strong>약 80만 ~ 120만 원</strong> (급여 + 식대/비급여)</td>
+              <td><strong id="cHospitalTotal">약 210만 ~ 250만 원</strong> (진료비 + 간병비)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== TOOL 7: 전국 요양원·요양병원 리스트 ==================== -->
+    <section class="tool-view" id="view-directory">
+      <div class="tool-header">
+        <span class="zone-pill care">공공데이터 기반 · 전국 11,588곳 실시간 조회</span>
+        <h1>전국 요양원 · 요양병원 리스트 한눈에 찾기</h1>
+        <p>국민건강보험공단 공식 평가등급(A~E)과 건강보험심사평가원 전국 요양병원 주소·전화번호를 지역별로 바로 검색하고, 관심 시설을 모아 가족 카톡으로 공유하세요.</p>
+      </div>
+
+      <div class="panel dir-control-panel">
+        <div class="field">
+          <label>1. 전국 17개 시·도 선택</label>
+          <div class="region-chips" id="regionChips">
+            <button type="button" class="region-chip active" data-region="서울특별시">서울특별시</button>
+            <button type="button" class="region-chip" data-region="경기도">경기도</button>
+            <button type="button" class="region-chip" data-region="인천광역시">인천광역시</button>
+            <button type="button" class="region-chip" data-region="부산광역시">부산광역시</button>
+            <button type="button" class="region-chip" data-region="대구광역시">대구광역시</button>
+            <button type="button" class="region-chip" data-region="대전광역시">대전광역시</button>
+            <button type="button" class="region-chip" data-region="광주광역시">광주광역시</button>
+            <button type="button" class="region-chip" data-region="울산광역시">울산광역시</button>
+            <button type="button" class="region-chip" data-region="세종특별자치시">세종특별자치시</button>
+            <button type="button" class="region-chip" data-region="강원특별자치도">강원특별자치도</button>
+            <button type="button" class="region-chip" data-region="충청북도">충청북도</button>
+            <button type="button" class="region-chip" data-region="충청남도">충청남도</button>
+            <button type="button" class="region-chip" data-region="전북특별자치도">전북특별자치도</button>
+            <button type="button" class="region-chip" data-region="전라남도">전라남도</button>
+            <button type="button" class="region-chip" data-region="경상북도">경상북도</button>
+            <button type="button" class="region-chip" data-region="경상남도">경상남도</button>
+            <button type="button" class="region-chip" data-region="제주특별자치도">제주특별자치도</button>
+          </div>
+        </div>
+
+        <div class="field" id="districtField">
+          <label>2. 시·군·구 세부 지역 선택 <span class="muted-inline" id="districtCountLabel"></span></label>
+          <div class="district-chips" id="districtChips"></div>
+        </div>
+
+        <div class="dir-filter-bar">
+          <div class="dir-type-tabs" id="dirTypeTabs">
+            <button type="button" class="type-tab active" data-kind="all">전체 <span class="tab-cnt" id="cntAll">-</span></button>
+            <button type="button" class="type-tab" data-kind="nursing">🏡 요양원 <span class="tab-cnt" id="cntNursing">-</span></button>
+            <button type="button" class="type-tab" data-kind="hospital">🏥 요양병원 <span class="tab-cnt" id="cntHospital">-</span></button>
+            <button type="button" class="type-tab" data-kind="daycare">☀️ 주야간보호 <span class="tab-cnt" id="cntDaycare">-</span></button>
+          </div>
+          <div class="dir-search-inline">
+            <input type="text" id="dirQueryInput" placeholder="기관명·동네명·주소 검색 (예: 효도, 강남, 시립)" />
+            <label class="grade-toggle">
+              <input type="checkbox" id="dirOnlyA" />
+              <span>⭐ A등급(최우수)만</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 관심 시설 비교함 (저장된 시설이 있을 때 표시) -->
+      <div class="saved-box hidden" id="dirSavedBox">
+        <div class="saved-box-head">
+          <div>
+            <strong>⭐ 내가 찜한 관심 시설 (<span id="dirSavedCount">0</span>곳)</strong>
+            <span class="saved-hint">가족 단톡방에 후보 리스트를 한 번에 복사해 공유할 수 있습니다.</span>
+          </div>
+          <div class="saved-actions">
+            <button type="button" class="btn-primary sm" id="copySavedBtn">📋 가족 카톡용 복사</button>
+            <button type="button" class="btn-ghost sm" id="clearSavedBtn">비우기</button>
+          </div>
+        </div>
+        <div class="saved-list" id="dirSavedList"></div>
+      </div>
+
+      <!-- 실제 시설 리스트 결과 -->
+      <div class="dir-results-wrap">
+        <div class="dir-results-head">
+          <div>
+            <h2 id="dirSelectedLabel">서울특별시 요양원 · 요양병원 리스트</h2>
+            <p class="dir-result-meta" id="dirResultMeta">불러오는 중...</p>
+          </div>
+          <div class="dir-quick-map-links">
+            <a class="map-pill naver" id="dirNaverNursing" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%9A%94%EC%96%91%EC%9B%90" target="_blank" rel="noopener">네이버 지도 전체 ↗</a>
+            <a class="map-pill kakao" id="dirKakaoNursing" href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%9A%94%EC%96%91%EC%9B%90" target="_blank" rel="noopener">카카오맵 전체 ↗</a>
+            <a class="map-pill official" href="https://www.longtermcare.or.kr/npbs/r/a/201/selectLtcoSrch.web?menuId=npe0000000650" target="_blank" rel="noopener">공단 상세조회 ↗</a>
+          </div>
+        </div>
+
+        <div class="facility-grid" id="facilityGrid"></div>
+
+        <div class="dir-more-wrap hidden" id="dirMoreWrap">
+          <button type="button" class="btn-ghost lg" id="dirMoreBtn">더 보기</button>
+        </div>
+
+        <div class="result-panel full-width" style="margin-top:22px;">
+          <div class="res-kicker">다음 단계 바로가기</div>
+          <div class="res-big" style="font-size:1.3em;">마음에 드는 곳을 찾으셨나요? 한 달 실제 비용을 바로 계산해 보세요</div>
+          <div class="form-footer" style="margin-top:12px;">
+            <button type="button" class="btn-primary" data-jump="nursing">Step 2 · 요양원 월 납부액 계산하기 →</button>
+            <button type="button" class="btn-ghost" data-jump="compare">요양원 vs 요양병원 비용 비교 →</button>
+            <a class="btn-ghost" id="dirNaverHospital" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%9A%94%EC%96%91%EB%B3%91%EC%9B%90" target="_blank" rel="noopener">네이버 지도 요양병원 ↗</a>
+          </div>
+          <p class="source-credit">
+            공공데이터 출처: 국민건강보험공단 「장기요양기관 평가 결과」(2026.06.25 기준, 공공데이터포털 15104801) · 건강보험심사평가원 「전국 병의원 현황」(2026.09.30 기준, 공공데이터포털 15051059, 공공누리 제1유형 출처표시). 신설 기관이나 최신 공실 현황은 각 시설 전화 또는 공단(1577-1000)에서 확인해 주세요.
+          </p>
+        </div>
+      </div>
+
+      <div class="seo-guide">
+        <h2>좋은 요양원 · 요양병원 고르는 5가지 현장 체크리스트</h2>
+        <div class="faq-card">
+          <h3>1. 국민건강보험공단 평가 'A등급(최우수)' 여부와 평가 연도 확인</h3>
+          <p>공단 정기 평가에서 A~B등급을 받은 시설은 인력 배치, 감염 관리, 식단 위생 기준을 통과한 곳입니다. 단, 개원한 지 1~2년 된 신축 시설은 아직 평가 전일 수 있으므로 직접 방문 확인을 병행하세요.</p>
+        </div>
+        <div class="faq-card">
+          <h3>2. 방문 상담 시 '냄새 · 채광 · 어르신 표정' 3가지 살펴보기</h3>
+          <p>현관과 복도에 들어섰을 때 배설물 냄새가 강하게 나지 않는지, 로비에 계신 어르신들의 표정과 옷차림이 단정한지, 요양보호사 선생님들의 말투가 다정한지가 가장 정확한 현장 지표입니다.</p>
+        </div>
+        <div class="faq-card">
+          <h3>3. 집에서의 이동 거리 (가족이 자주 찾아갈 수 있는 위치)</h3>
+          <p>아무리 시설이 좋아도 거리가 멀어 면회가 뜸해지면 어르신의 정서적 안정감이 떨어집니다. 보호자 기준 차로 20~30분 이내, 또는 대중교통으로 편히 오갈 수 있는 곳을 1순위로 추천합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="disclaimer">
+        면책 고지: 본 사이트의 계산기와 자가체크는 국민건강보험공단·중앙치매센터 공개 기준을 바탕으로 제작된 참고용 모의 도구입니다. 정확한 본인부담금·등급 판정·의학적 진단은 국민건강보험공단(1577-1000), 보건소 치매안심센터(1899-9988), 전문 의료기관을 통해 확인하시기 바랍니다.
+      </p>
+      <p class="footer-copy" id="siteFooterCopy">© 시니어 건강·돌봄 계산기 포털 · 모든 연산은 브라우저 내에서 안전하게 처리됩니다.</p>
+    </div>
+  </footer>
+
+  <!-- 시설 상세 보기 모달 (외부 이탈 전 우리 사이트 내 상세 정보 + 새 탭 공식 홈페이지 연결) -->
+  <div class="fac-modal-backdrop hidden" id="facilityDetailModal" role="dialog" aria-modal="true" aria-labelledby="modalFacName">
+    <div class="fac-modal">
+      <div class="fac-modal-head">
+        <div class="fac-badges" id="modalFacBadges"></div>
+        <button type="button" class="fac-modal-close" id="modalCloseBtn" aria-label="닫기">✕</button>
+      </div>
+      <h2 class="fac-modal-title" id="modalFacName">시설명</h2>
+      <div class="fac-modal-meta" id="modalFacMeta"></div>
+
+      <div class="fac-modal-cost" id="modalFacCost"></div>
+
+      <div class="fac-modal-checklist">
+        <strong>📋 전화 · 방문 상담 시 꼭 물어볼 3가지</strong>
+        <ul>
+          <li>급여 본인부담금 외에 <strong>식대·간식비·상급침실료(비급여)</strong>가 한 달에 얼마인지요?</li>
+          <li>현재 <strong>바로 입소(입원) 가능한 공실</strong>이 있는지, 대기 기간은 얼마나 되나요?</li>
+          <li>야간 돌봄 인력 배치와 <strong>응급 상황 시 연계 병원</strong>은 어디인가요?</li>
+        </ul>
+      </div>
+
+      <div class="fac-modal-actions" id="modalFacActions"></div>
+      <div class="fac-modal-subactions" id="modalFacSubActions"></div>
+    </div>
+  </div>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>

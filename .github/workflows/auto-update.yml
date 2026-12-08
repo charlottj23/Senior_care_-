@@ -1,0 +1,41 @@
+name: Auto Update Policy & Facility Data
+
+on:
+  schedule:
+    # 매월 1일 오전 3시(KST) = UTC 전날 18:00
+    - cron: "0 18 1 * *"
+    # 매년 1월 2일 오전 9시(KST) = 신규 고시 연도 점검
+    - cron: "0 0 2 1 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run policy & dataset verification / update
+        env:
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+        run: node scripts/update-policy-data.mjs
+
+      - name: Commit and push updated data if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "chore(data): auto-verify policy & facility datasets"
+            git push
+          fi
