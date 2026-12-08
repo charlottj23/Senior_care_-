@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bokdora.com/sitemap.xml

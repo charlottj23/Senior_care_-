@@ -22,7 +22,10 @@ const MIME = {
 const server = http.createServer((req, res) => {
   let urlPath = (req.url || "/").split("?")[0];
   try { urlPath = decodeURIComponent(urlPath); } catch {}
-  const safePath = path.normalize(path.join(__dirname, urlPath === "/" ? "index.html" : urlPath));
+  let safePath = path.normalize(path.join(__dirname, urlPath === "/" ? "index.html" : urlPath));
+  if (safePath.startsWith(__dirname) && fs.existsSync(safePath) && fs.statSync(safePath).isDirectory()) {
+    safePath = path.join(safePath, "index.html");
+  }
   if (!safePath.startsWith(__dirname) || !fs.existsSync(safePath) || fs.statSync(safePath).isDirectory()) {
     res.writeHead(404);
     res.end("Not found");

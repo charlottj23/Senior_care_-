@@ -1,7 +1,7 @@
 // ==================== BRAND CONFIG (나중에 도메인 확정 시 여기만 1줄 수정!) ====================
 const SITE_CONFIG = {
-  brandName: "시니어 돌봄 계산기",
-  footerText: "© 시니어 건강·돌봄 계산기 포털 · 모든 연산은 브라우저 내에서 안전하게 처리됩니다.",
+  brandName: "복도라 · 시니어 돌봄",
+  footerText: "© 복도라 (bokdora.com) · 시니어 건강·돌봄 포털 · 모든 연산은 브라우저 내에서 안전하게 처리됩니다.",
 };
 
 const fmtWon = (n) => `${Math.round(n).toLocaleString("ko-KR")}원`;
