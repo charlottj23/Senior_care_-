@@ -29,17 +29,8 @@ document.querySelectorAll("[data-jump]").forEach((btn) => {
   btn.addEventListener("click", () => switchTool(btn.dataset.jump));
 });
 
-// Font size toggle with localStorage persistence
-const savedFont = localStorage.getItem(STORAGE_PREFIX + "font") || "md";
-document.documentElement.setAttribute("data-font", savedFont);
-document.querySelectorAll(".font-btn").forEach((b) => {
-  b.classList.toggle("active", b.dataset.font === savedFont);
-  b.addEventListener("click", () => {
-    document.documentElement.setAttribute("data-font", b.dataset.font);
-    localStorage.setItem(STORAGE_PREFIX + "font", b.dataset.font);
-    document.querySelectorAll(".font-btn").forEach((x) => x.classList.toggle("active", x === b));
-  });
-});
+// Keep default responsive font size (browser zoom handles scaling naturally)
+document.documentElement.setAttribute("data-font", "md");
 
 // ==================== TOOL 1: 요양원 월 납부액 계산기 ====================
 const nGrade = document.getElementById("nGrade");
