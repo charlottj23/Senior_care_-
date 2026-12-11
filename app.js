@@ -896,6 +896,23 @@ facModal.addEventListener("click", async (e) => {
 renderSavedBox();
 loadRegion("서울특별시");
 
+// Home 17-region SEO shortcut buttons → jump straight to directory with that region loaded
+const homeRegionShortcuts = document.getElementById("homeRegionShortcuts");
+if (homeRegionShortcuts) {
+  homeRegionShortcuts.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-jump-region]");
+    if (!btn) return;
+    const region = btn.dataset.jumpRegion;
+    switchTool("directory");
+    if (regionChips) {
+      regionChips.querySelectorAll(".region-chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.region === region);
+      });
+    }
+    loadRegion(region);
+  });
+}
+
 // ==================== HERO BACKGROUND VIDEO CONTROL ====================
 (() => {
   const video = document.getElementById("heroBgVideo");
