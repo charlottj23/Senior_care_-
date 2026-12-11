@@ -19,8 +19,16 @@ html[data-font="lg"] { --font-base: 21px; }
 html[data-font="xl"] { --font-base: 24px; }
 
 * { box-sizing: border-box; }
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
 body {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
   background: var(--bg);
   color: var(--text);
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
@@ -28,6 +36,11 @@ body {
   line-height: 1.65;
   overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
+}
+ins.adsbygoogle,
+.google-auto-placed {
+  max-width: 100% !important;
+  overflow-x: hidden !important;
 }
 
 button, input, select { font-family: inherit; color: inherit; }
@@ -241,9 +254,9 @@ button, input, select { font-family: inherit; color: inherit; }
 .zone-pill.brain { background: var(--brain-soft); color: var(--brain); }
 
 .cards-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 16px;
 }
-.cards-grid.two-col { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.cards-grid.two-col { grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
 
 .menu-card {
   display: flex; flex-direction: column; text-align: left;
@@ -488,7 +501,7 @@ button, input, select { font-family: inherit; color: inherit; }
 .map-pill.official { background: #eef4ff; border-color: #bfd4ff; color: #1d4ed8; }
 
 .facility-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 14px;
 }
 .facility-card {
   background: #fff; border: 1.5px solid var(--border); border-radius: 16px;
@@ -660,6 +673,22 @@ button, input, select { font-family: inherit; color: inherit; }
 .fac-modal-subactions .fac-btn { flex: 1; min-width: 120px; min-height: 40px; }
 
 @media (max-width: 780px) {
+  :root { --font-base: 16px; }
+  .container { padding: 0 14px; }
+  .main-wrap { padding-top: 18px; padding-bottom: 48px; }
+  .tool-nav-inner { justify-content: flex-start; gap: 6px; }
+  .calc-layout,
+  .compare-controls,
+  .cards-grid,
+  .cards-grid.two-col,
+  .facility-grid { grid-template-columns: 1fr; }
+  .panel, .result-panel { padding: 18px 16px; }
+  .dir-search-inline { min-width: 0; width: 100%; justify-content: stretch; }
+  .dir-search-inline input[type="text"] { min-width: 0; max-width: none; width: 100%; }
+  .hero-quick-btns .btn-primary,
+  .hero-quick-btns .btn-ghost { width: 100%; text-align: center; }
+  .quiz-options { grid-template-columns: 1fr; }
+  .compare-table th, .compare-table td { padding: 10px 10px; font-size: 0.84em; }
   .fac-modal-backdrop { align-items: flex-end; padding: 0; }
   .fac-modal {
     border-radius: 22px 22px 0 0; border-bottom: 0; max-width: none; max-height: 88vh;
